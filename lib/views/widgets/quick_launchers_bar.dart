@@ -5,17 +5,15 @@ class QuickLaunchersBar extends StatelessWidget {
   final Color borderColor;
   final Color primaryTextColor;
   final VoidCallback onOpenTerminal;
-  final VoidCallback onOpenHellcase;
+  final VoidCallback onOpenDailyFree;
   final VoidCallback onOpenEcoleDirecte;
-  final VoidCallback onOpenCsgoSkins;
 
   const QuickLaunchersBar({
     required this.borderColor,
     required this.primaryTextColor,
     required this.onOpenTerminal,
-    required this.onOpenHellcase,
+    required this.onOpenDailyFree,
     required this.onOpenEcoleDirecte,
-    required this.onOpenCsgoSkins,
     super.key,
   });
 
@@ -36,21 +34,15 @@ class QuickLaunchersBar extends StatelessWidget {
           ),
           _buildLauncherButton(
             context: context,
-            icon: CupertinoIcons.globe,
-            label: 'Hellcase',
-            onPressed: onOpenHellcase,
-          ),
-          _buildLauncherButton(
-            context: context,
             icon: CupertinoIcons.compass,
             label: 'ÉcoleDirecte',
             onPressed: onOpenEcoleDirecte,
           ),
           _buildLauncherButton(
             context: context,
-            icon: CupertinoIcons.shield_lefthalf_fill,
-            label: 'CSGO-Skins',
-            onPressed: onOpenCsgoSkins,
+            icon: CupertinoIcons.gift_fill,
+            label: 'Daily Free',
+            onPressed: onOpenDailyFree,
           ),
         ],
       ),

@@ -18,8 +18,6 @@ class CryptoStockCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tickers = CryptoStockService().getTickers();
-
     return Container(
       decoration: BoxDecoration(
         color: bg,
@@ -43,23 +41,29 @@ class CryptoStockCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(CupertinoIcons.chart_bar_alt_fill, size: 18, color: Color(0xFF5856D6)),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Crypto & Stocks',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: primaryText,
-                          letterSpacing: -0.5,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        const Icon(CupertinoIcons.chart_bar_alt_fill, size: 18, color: Color(0xFF5856D6)),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            'Crypto & Stocks',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: primaryText,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
-                    'Live',
+                    'Live API',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -72,68 +76,86 @@ class CryptoStockCard extends StatelessWidget {
               Divider(height: 1, thickness: 0.5, color: borderColor),
               const SizedBox(height: 12),
               Expanded(
-                child: ListView.separated(
-                  padding: EdgeInsets.zero,
-                  itemCount: tickers.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final item = tickers[index];
-                    final isPositive = item.changePercent >= 0;
-                    final trendColor = isPositive ? const Color(0xFF30D158) : const Color(0xFFFF453A);
+                child: FutureBuilder<List<TickerItem>>(
+                  future: CryptoStockService().getTickers(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CupertinoActivityIndicator());
+                    }
+                    final tickers = snapshot.data ?? [];
+                    if (tickers.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'No data available',
+                          style: TextStyle(fontSize: 12, color: secondaryText),
+                        ),
+                      );
+                    }
 
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    return ListView.separated(
+                      padding: EdgeInsets.zero,
+                      itemCount: tickers.length,
+                      separatorBuilder: (context, index) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final item = tickers[index];
+                        final isPositive = item.changePercent >= 0;
+                        final trendColor = isPositive ? const Color(0xFF30D158) : const Color(0xFFFF453A);
+
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              item.symbol,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: primaryText,
-                              ),
-                            ),
-                            Text(
-                              item.name,
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: secondaryText,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              '\$${item.price.toStringAsFixed(2)}',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: primaryText,
-                                fontFeatures: const [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: trendColor.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                '${isPositive ? '+' : ''}${item.changePercent.toStringAsFixed(2)}%',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: trendColor,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.symbol,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: primaryText,
+                                  ),
                                 ),
-                              ),
+                                Text(
+                                  item.name,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: secondaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  '€${item.price.toStringAsFixed(2)}',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: primaryText,
+                                    fontFeatures: const [FontFeature.tabularFigures()],
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: trendColor.withValues(alpha: 0.15),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Text(
+                                    '${isPositive ? '+' : ''}${item.changePercent.toStringAsFixed(2)}%',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: trendColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
-                        ),
-                      ],
+                        );
+                      },
                     );
                   },
                 ),

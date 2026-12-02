@@ -17,9 +17,8 @@ void main() {
 
     // Verify updated quick launchers
     expect(find.text('Terminal'), findsOneWidget);
-    expect(find.text('Hellcase'), findsOneWidget);
     expect(find.text('ÉcoleDirecte'), findsOneWidget);
-    expect(find.text('CSGO-Skins'), findsOneWidget);
+    expect(find.text('Daily Free'), findsOneWidget);
 
     // Verify settings gear button exists
     expect(find.byIcon(CupertinoIcons.gear_alt_fill), findsOneWidget);

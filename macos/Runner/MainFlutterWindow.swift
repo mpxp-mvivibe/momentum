@@ -12,9 +12,15 @@ class MainFlutterWindow: NSWindow {
     self.contentViewController = flutterViewController
     self.setFrame(windowFrame, display: true)
 
-    // Set initial window size to near-fullscreen (largest comfortable desktop window size based on visibleFrame)
+    // Set initial adapted window size (e.g. 1200x800 centered on screen)
     if let screen = NSScreen.main {
-      self.setFrame(screen.visibleFrame, display: true)
+      let screenRect = screen.visibleFrame
+      let windowWidth: CGFloat = 1200
+      let windowHeight: CGFloat = 800
+      let originX = screenRect.origin.x + (screenRect.width - windowWidth) / 2
+      let originY = screenRect.origin.y + (screenRect.height - windowHeight) / 2
+      let customRect = NSRect(x: originX, y: originY, width: windowWidth, height: windowHeight)
+      self.setFrame(customRect, display: true)
     }
 
     // Make window native macOS style (translucent titlebar, full size content, transparent window background)

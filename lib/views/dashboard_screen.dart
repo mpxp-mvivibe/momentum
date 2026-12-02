@@ -155,6 +155,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await _launchExternalUrl('terminal://');
   }
 
+  Future<void> _openDailyFree() async {
+    await _launchExternalUrl('https://hellcase.com/dailyfree');
+    await _launchExternalUrl('https://csgo-skins.com/case/daily-case');
+  }
+
   void _showSettingsDialog() {
     showCupertinoDialog(
       context: context,
@@ -483,9 +488,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         borderColor: borderColor,
                         primaryTextColor: primaryTextColor,
                         onOpenTerminal: _openTerminal,
-                        onOpenHellcase: () => _launchExternalUrl('https://hellcase.com/dailyfree'),
+                        onOpenDailyFree: _openDailyFree,
                         onOpenEcoleDirecte: () => _launchExternalUrl('https://ecole-directe.plus/app/0/dashboard'),
-                        onOpenCsgoSkins: () => _launchExternalUrl('https://csgo-skins.com/case/daily-case'),
                       ),
                     ],
                   ),
